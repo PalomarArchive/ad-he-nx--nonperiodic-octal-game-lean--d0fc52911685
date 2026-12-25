@@ -1,0 +1,119 @@
+version: v0.4
+project:
+  name: Not every finite octal game is ultimately periodic
+  description: A finite octal game with zero initial digit has bounded nim-values and an ultimately
+    periodic set of losing heap sizes, while its nim-sequence has no eventual period. On an explicit
+    arithmetic progression one value occurs precisely at the indices that are powers of four.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 91A46
+  - 68Q45
+sources:
+- title: Not every finite octal game is ultimately periodic
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25617982
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Revised preprint, 25 December 2026.
+- title: A finite octal game with a nonperiodic nim-sequence
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25122964
+  location: https://zenodo.org/records/25122964
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: First version, 12 December 2026.
+- title: Unsolved problems in combinatorial games
+  authors:
+  - R. K. Guy
+  type: paper
+  relationship: background
+  note: Games of No Chance, 1996, pp. 475–491. The periodicity question, reference 7.
+- title: The G-values of various games
+  authors:
+  - R. K. Guy
+  - C. A. B. Smith
+  type: paper
+  relationship: background
+  note: Octal games and periodicity, reference 8.
+  id: doi:10.1017/S0305004100031509
+  location: https://doi.org/10.1017/S0305004100031509
+- title: Conjunctive grammars generate non-regular unary languages
+  authors:
+  - A. Jeż
+  type: paper
+  relationship: background
+  note: The grammar for powers of four, reference 10.
+  id: doi:10.1142/S012905410800584X
+  location: https://doi.org/10.1142/S012905410800584X
+related_formalizations:
+- id: https://zenodo.org/records/25617982
+  relationship: adapts
+  note: The modular OctalGame proof for Lean 4.24.0 accompanying the revised paper is the source
+    of the Lean 4.35.0 development.
+status:
+  scope: The finite octal counterexample in Theorem 1, the mex recurrence, the uniform bound on
+    nim-values, the characterization of losing positions from 10 times the period onwards, and
+    the test for powers of four.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: The manuscript credits GPT-6.3 Astra with the main AI contributions to the proof
+      and reports AI assistance with the research, programs and draft.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.35.0 port, standalone statements, comparison targets, local checks and submission
+      documentation.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: The asymptotic estimate for the number of exceptional heap sizes in Theorem 1 is
+    proved in the paper only. The count of distinct split sizes and the last nonzero digit are
+    separate computations. Neither computation is a hypothesis of the compared theorems.
+review:
+  status: self-assessed
+  notes: The Lean proof and the standalone statements compile on Lean 4.35.0. The axiom audit reports
+    only propext, Classical.choice and Quot.sound. The results have not been independently reviewed.
+alignment:
+  namespace: OctalGame
+  statements:
+  - source: Theorem 1, negative answer to the periodicity question in digit notation
+    lean: OctalGame.digit_counterexample
+    module: Solution
+    status: proved
+  - source: Theorem 1, bounds, losing positions, powers of four and nonperiodicity for the same
+      game
+    lean: OctalGame.finite_octal_game
+    module: Solution
+    status: proved

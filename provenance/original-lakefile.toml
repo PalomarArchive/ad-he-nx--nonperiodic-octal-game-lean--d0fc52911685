@@ -1,0 +1,10 @@
+name = "OctalGame"
+version = "0.1.0"
+defaultTargets = ["OctalGame"]
+
+[[lean_lib]]
+name = "OctalGame"
+
+[[lean_exe]]
+name = "replay"
+root = "Replay"
